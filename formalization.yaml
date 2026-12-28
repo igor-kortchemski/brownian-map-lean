@@ -1,5 +1,6 @@
 # Metadata of the formalization, schema v0.4, for the results compared by comparator.json.
-# The six results added in version 0.2.0 are compared by comparator-geometry.json: see status.scope.
+# The six results added in version 0.2.0 are compared by comparator-geometry.json, and the two
+# theorems on triangulations of version 0.3.0 by comparator-triangulations.json: see status.scope.
 version: v0.4
 project:
   name: The scaling limit of uniform quadrangulations and the Brownian map
@@ -42,7 +43,8 @@ sources:
       Ann. Probab. 41 (2013), 2880–2960. The compared results are Theorem 1.1 for
       q = 4, with the uniform measures on the vertices added, the subsequential convergence
       of Theorem 2.3 and Theorem 7.2, for quadrangulations (p = 2), and the first identity
-      of Corollary 7.3. The proof
+      of Corollary 7.3. Theorem 1.1 for q = 3 is also proved in the repository, outside
+      comparator.json. The proof
       follows the strategy of the paper; several steps are replaced by arguments on finite
       trees, listed in FORMALIZATION_REPORT.md.
   - title: The Brownian map is the scaling limit of uniform random plane quadrangulations
@@ -86,6 +88,16 @@ sources:
     note: >-
       Clay Math. Proc. 15 (2012), 155–211. The labelled Brownian excursion, the convergence
       of contour and labels, and the Cori–Vauquelin–Schaeffer correspondence.
+  - title: Random planar maps and growth-fragmentations
+    authors: [Jean Bertoin, Nicolas Curien, Igor Kortchemski]
+    id: arXiv:1507.02265
+    type: paper
+    location: https://arxiv.org/abs/1507.02265
+    relationship: background
+    note: >-
+      Ann. Probab. 46 (2018), 207–260. Display (39), the convergence of uniform triangulations with
+      measures, and Proposition 23, on their small balls, are also proved in the repository,
+      outside comparator.json.
   - title: Local scaling limits of quadrangulations rooted on geodesics
     authors: [Mathieu Mourichoux]
     id: arXiv:2511.16538
@@ -118,9 +130,11 @@ status:
     comparator-geometry.json: BrownianMap.ae_dimH_eq_four,
     BrownianMap.ae_forall_exists_mass_closedBall_le, BrownianMap.ae_hasGeodesics,
     BrownianMap.ae_ae_exists_unique_geodesic, BrownianMap.ae_isGeodesicBetween_iff_simpleTime and
-    BrownianMap.ae_forall_eq_dStar_of_map_eq. Not formalized: universality, that is, convergence
-    of other models of maps (triangulations, q-angulations with q ≥ 6, Boltzmann maps) to the
-    same limit.
+    BrownianMap.ae_forall_eq_dStar_of_map_eq. The convergence of uniform triangulations with loops
+    and multiple edges, BrownianMap.uniformTriangulation_tendsto_ghp, and the bound on their small
+    balls, BrownianMap.uniformTriangulation_exists_forall_ball_card_ge, are restated in
+    BrownianMapChallenge/Triangulations.lean and compared by comparator-triangulations.json. Not
+    formalized: convergence of q-angulations with q ≥ 6, simple triangulations or Boltzmann maps.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: [propext, Classical.choice, Quot.sound]
@@ -151,8 +165,8 @@ automation:
       tool_setup: >-
         Lean 4.35.0, Mathlib v4.35.0 and random-trees-lean v1.1.3. Statements were drafted
         by the coordinator, audited by agents that had not written them, fixed before
-        their proofs and approved by the maintainer. DeepSeek, Kimi and Claude models wrote
-        the proofs; GPT and Gemini models read statements and arguments.
+        their proofs and approved by the maintainer. DeepSeek, Kimi, Claude and GPT models
+        wrote the proofs; GPT and Gemini models read statements and arguments.
   notes: >-
     Produced with AI assistance under the direction of Igor Kortchemski. The arguments that
     replace steps of the sources were also worked out with AI models before they were

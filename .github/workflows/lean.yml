@@ -44,7 +44,7 @@ jobs:
         run: python3 scripts/check.py --jobs 2
       - name: Build the Solutions, and the Challenges (their sorries are deliberate holes)
         run: |
-          lake build --wfail BrownianMapSolution BrownianMapGeometrySolution
-          lake build BrownianMapChallenge BrownianMapGeometryChallenge
+          lake build --wfail BrownianMapSolution BrownianMapGeometrySolution BrownianMapSolution.Triangulations
+          lake build BrownianMapChallenge BrownianMapGeometryChallenge BrownianMapChallenge.Triangulations
 
 # This workflow builds and audits axioms; it does not run Comparator or a Palomar preflight.

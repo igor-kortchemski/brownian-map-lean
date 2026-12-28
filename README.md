@@ -2,21 +2,24 @@
 
 [![Lean CI](https://github.com/igor-kortchemski/brownian-map-lean/actions/workflows/lean.yml/badge.svg?branch=main)](https://github.com/igor-kortchemski/brownian-map-lean/actions/workflows/lean.yml?query=branch%3Amain)
 
-A Lean 4 library, on top of Mathlib, about the Brownian map (also called the Brownian sphere) as
-the scaling limit of uniform random quadrangulations of the sphere. **It proves that uniform
-quadrangulations, with their rescaled graph distances and the uniform probability measure on their
-vertices, converge in law to the Brownian map, for the Gromov–Hausdorff–Prokhorov topology.** It also
-proves results on the Brownian map itself: its Hausdorff dimension is $4$, two typical points are
-joined by exactly one geodesic, and the geodesics to the point of least label are known explicitly. The
-proofs contain no `sorry` and use only the axioms `propext`, `Classical.choice` and `Quot.sound`.
+A Lean 4 library, on top of Mathlib, about the Brownian map (also called the Brownian sphere) as the
+scaling limit of uniform random quadrangulations and triangulations of the sphere. **It proves that
+uniform quadrangulations, and uniform triangulations with loops and multiple edges, with their
+rescaled graph distances and the uniform probability measure on their vertices, converge in law to the
+Brownian map, for the Gromov–Hausdorff–Prokhorov topology.** It also proves results on the Brownian
+map itself: its Hausdorff dimension is $4$, two typical points are joined by exactly one geodesic, and
+the geodesics to the point of least label are known explicitly. The proofs contain no `sorry` and use
+only the axioms `propext`, `Classical.choice` and `Quot.sound`.
 
-The convergence is due to Le Gall and to Miermont. The main source is J.-F. Le Gall, *Uniqueness
-and universality of the Brownian map*, Ann. Probab. 41 (2013), 2880–2960
-([doi:10.1214/12-AOP792](https://doi.org/10.1214/12-AOP792),
-[arXiv:1105.4842v2](https://arxiv.org/abs/1105.4842v2)), cited below as [LG13]. The library covers
-its quadrangulation case only, not triangulations or $q$-angulations with $q\ge 6$. Universality,
-that is, convergence of other models of maps to the same limit, is not formalized. The geometry of the
-Brownian map follows two earlier papers of Le Gall, on its topological structure
+The convergence is due to Le Gall, for triangulations and quadrangulations, and to Miermont, for
+quadrangulations. The main source is J.-F. Le Gall, *Uniqueness and universality of the Brownian map*,
+Ann. Probab. 41 (2013), 2880–2960 ([doi:10.1214/12-AOP792](https://doi.org/10.1214/12-AOP792),
+[arXiv:1105.4842v2](https://arxiv.org/abs/1105.4842v2)), cited below as [LG13]. The library covers its
+cases $q=4$ and $q=3$: not $q$-angulations with $q\ge 6$, simple triangulations, or Boltzmann maps.
+The bound on small balls in triangulations comes from J. Bertoin, N. Curien and I. Kortchemski,
+*Random planar maps and growth-fragmentations*, Ann. Probab. 46 (2018), 207–260
+([arXiv:1507.02265](https://arxiv.org/abs/1507.02265), [BCK]). The geometry of the Brownian map
+follows two earlier papers of Le Gall, on its topological structure
 ([arXiv:math/0607567](https://arxiv.org/abs/math/0607567), [LG07]) and on its geodesics
 ([arXiv:0804.3012](https://arxiv.org/abs/0804.3012), [LG10]).
 
@@ -50,6 +53,20 @@ $D^\ast=0$, with the distance $D^\ast$ and the image of Lebesgue measure.
 | Labelled Brownian excursion | [`existsUnique_isLabelledExcursionLaw`](BrownianMap/Snake/Existence.lean) | the law of $(\mathbf e,Z)$ exists and is unique |
 | Cori–Vauquelin–Schaeffer correspondence | [`exists_codingEquiv`](BrownianMap/Quadrangulations/Correspondence.lean) | labelled plane trees with $n\ge 1$ edges and a sign correspond bijectively to rooted pointed quadrangulations with $n$ faces, with the edges, their cyclic order and the distances |
 
+### Uniform triangulations
+
+A uniform rooted triangulation with $n$ vertices is uniform among the rooted planar maps with $n$
+vertices whose faces all have degree $3$; loops and multiple edges are allowed.
+
+| Result | Lean | Statement |
+| --- | --- | --- |
+| [LG13], Theorem 1.1, $q=3$, with measures; [BCK], (39) | [`uniformTriangulation_tendsto_ghp`](BrownianMap/Identification/TriangulationLimit.lean) | the vertex set of a uniform rooted triangulation with $n$ vertices, with the graph distance times $(3/n)^{1/4}$ and the uniform probability measure, converges in law to the Brownian map |
+| [BCK], Proposition 23 | [`uniformTriangulation_exists_forall_ball_card_ge`](BrownianMap/Identification/TriangulationLimit.lean) | for all $\varepsilon,\eta>0$ there is $\delta>0$ such that, for every $n\ge 3$, with probability at least $1-\eta$ every closed ball of radius $\varepsilon n^{1/4}$ has at least $\delta n$ vertices |
+| Coding of pointed triangulations | [`exists_triangulation_coding`](BrownianMap/Triangulations/Coding.lean) | for $n\ge 3$, rooted pointed triangulations with $n$ vertices whose root edge has ends at different distances from the distinguished vertex correspond bijectively, up to isomorphism, to plane trees with $n-1$ vertices decorated at each vertex, with a sign; this gives the distances to the distinguished vertex and an upper bound on the others |
+
+The proof replaces the four-type trees of [LG13], Section 8, by trees with one type of vertex; the
+[correspondence record](FORMALIZATION_REPORT.md#triangulations) describes it.
+
 ### Geometry of the Brownian map
 
 Each result holds almost surely in $(\mathbf e,Z)$. The mass is the image of Lebesgue measure. Almost
@@ -75,7 +92,7 @@ of maps, its hypotheses would have to be proved.
 
 All names are in the namespace `BrownianMap`. The [correspondence record](FORMALIZATION_REPORT.md)
 gives the other statements, the encodings, and the places where the proof departs from [LG13]. The
-excursion is the standard one (not doubled), and the maps may have multiple edges. The
+excursion is the standard one (not doubled); quadrangulations may have multiple edges. Each
 convergence theorem says that there is a law of the labelled excursion $(\mathbf e,Z)$ whose Brownian
 map is the limit; `existsUnique_isLabelledExcursionLaw` says that this law is the only one.
 
@@ -102,6 +119,8 @@ example (L : ProbabilityMeasure (C(I, ℝ) × C(I, ℝ))) (hL : IsLabelledExcurs
   [DStarLimit.lean](BrownianMap/Identification/DStarLimit.lean) and
   [TwoPointLaw.lean](BrownianMap/Identification/TwoPointLaw.lean): the convergence and the
   identification of the limit.
+- [Identification/TriangulationLimit.lean](BrownianMap/Identification/TriangulationLimit.lean) and
+  [Triangulations/Coding.lean](BrownianMap/Triangulations/Coding.lean): uniform triangulations.
 - [Sphere/Dimension.lean](BrownianMap/Sphere/Dimension.lean),
   [Volume.lean](BrownianMap/Sphere/Volume.lean) and
   [Geodesics.lean](BrownianMap/Sphere/Geodesics.lean): the geometry of the Brownian map.
@@ -117,6 +136,9 @@ example (L : ProbabilityMeasure (C(I, ℝ) × C(I, ℝ))) (hL : IsLabelledExcurs
 - [BrownianMapGeometryChallenge.lean](BrownianMapGeometryChallenge.lean) and
   [BrownianMapGeometrySolution.lean](BrownianMapGeometrySolution.lean): the same for the five results
   on the geometry and the identification criterion.
+- [BrownianMapChallenge/Triangulations.lean](BrownianMapChallenge/Triangulations.lean) and
+  [BrownianMapSolution/Triangulations.lean](BrownianMapSolution/Triangulations.lean): the same for the
+  first two results on triangulations.
 
 Plane trees and their scaling limits, the coding of maps by mobiles and the
 Gromov–Hausdorff–Prokhorov space come from
@@ -129,7 +151,7 @@ is locked in [lake-manifest.json](lake-manifest.json). Install Lean with the
 [official guide](https://leanprover-community.github.io/install/project.html), then run:
 
 ```bash
-git clone --branch v0.2.0 https://github.com/igor-kortchemski/brownian-map-lean.git
+git clone --branch v0.3.0 https://github.com/igor-kortchemski/brownian-map-lean.git
 cd brownian-map-lean
 lake exe cache get
 python3 scripts/check.py
@@ -144,10 +166,12 @@ To compare each Challenge with its Solution, run:
 ```bash
 python3 -I scripts/local_compare.py ../compare-out
 python3 -I scripts/local_compare.py ../compare-geometry-out --config comparator-geometry.json
+python3 -I scripts/local_compare.py ../compare-triangulations-out --config comparator-triangulations.json
 ```
 
-The script checks that the declarations of [comparator.json](comparator.json), or of
-[comparator-geometry.json](comparator-geometry.json), agree in both files, and replays the Solution in
+The script checks that the declarations of [comparator.json](comparator.json),
+[comparator-geometry.json](comparator-geometry.json) or
+[comparator-triangulations.json](comparator-triangulations.json) agree in both files, and replays the Solution in
 two kernel checkers, `leanchecker` and NanoDa; it is not an official Palomar report.
 The [release notes](https://github.com/igor-kortchemski/brownian-map-lean/releases) state which checks
 were completed on the released commit.
@@ -158,14 +182,14 @@ To use the library in another Lake project with the same `lean-toolchain`:
 [[require]]
 name = "brownianMap"
 git = "https://github.com/igor-kortchemski/brownian-map-lean.git"
-rev = "v0.2.0"
+rev = "v0.3.0"
 ```
 
 ## How it was made
 
 The formalization was produced with AI assistance under the direction of Igor Kortchemski. Claude
-Code coordinated the work; most proofs were written by DeepSeek models, others by Kimi and Claude
-models. The arguments that replace steps of [LG13] were worked out on paper with Claude, GPT and
+Code coordinated the work; most proofs were written by DeepSeek models, others by Kimi,
+Claude and GPT models. The arguments that replace steps of the sources were worked out on paper with Claude, GPT and
 Gemini models before they were formalized. The main statements were audited by agents that had not
 written them, and approved by the maintainer. The Lean kernel checks the proofs; no human line-by-line
 review of them is claimed. The [correspondence record](FORMALIZATION_REPORT.md#how-the-formalization-was-produced)

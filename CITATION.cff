@@ -7,8 +7,8 @@ title: "The Brownian map in Lean"
 authors:
   - family-names: Kortchemski
     given-names: Igor
-version: "0.2.0"
-date-released: 2026-12-24
+version: "0.3.0"
+date-released: 2026-12-28
 license: Apache-2.0
 repository-code: "https://github.com/igor-kortchemski/brownian-map-lean"
 keywords:
@@ -18,10 +18,12 @@ keywords:
   - Brownian map
   - random planar maps
   - quadrangulations
+  - triangulations
   - scaling limits
 abstract: >-
   Lean 4 library proving that uniform random quadrangulations of the sphere,
-  with rescaled graph distances and the uniform probability measure on their
+  and uniform random triangulations with loops and multiple edges, with
+  rescaled graph distances and the uniform probability measure on their
   vertices, converge in law to the Brownian map for the
   Gromov–Hausdorff–Prokhorov topology. It also proves that the Hausdorff
   dimension of the Brownian map is 4, that two typical points are joined by
@@ -74,3 +76,19 @@ references:
     start: 319
     end: 401
     url: https://arxiv.org/abs/1104.1606
+  - type: article
+    title: "Random planar maps and growth-fragmentations"
+    authors:
+      - family-names: Bertoin
+        given-names: Jean
+      - family-names: Curien
+        given-names: Nicolas
+      - family-names: Kortchemski
+        given-names: Igor
+    journal: "The Annals of Probability"
+    volume: 46
+    issue: 1
+    year: 2018
+    start: 207
+    end: 260
+    url: https://arxiv.org/abs/1507.02265

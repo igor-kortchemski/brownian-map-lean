@@ -8,6 +8,7 @@ module
 import BrownianMap.Identification.Criterion
 import BrownianMap.Identification.DStarLimit
 import BrownianMap.Identification.QuadrangulationLimit
+import BrownianMap.Identification.TriangulationLimit
 import BrownianMap.Identification.TwoPointLaw
 import BrownianMap.Snake.Existence
 import BrownianMap.Sphere.Dimension
@@ -28,6 +29,15 @@ example (L : ProbabilityMeasure (C(I, ℝ) × C(I, ℝ))) (hL : IsLabelledExcurs
     Tendsto (fun n : ℕ => quadrangulationSpaceLaw (n + 1)) atTop (𝓝 (sphereLaw L)) := by
   obtain ⟨L', hL', h⟩ := uniformQuadrangulation_tendsto_ghp
   rwa [existsUnique_isLabelledExcursionLaw.unique hL hL']
+
+/-- Uniform quadrangulations and uniform triangulations have the same limit. -/
+example : ∃ ν : ProbabilityMeasure BGW.MetricMeasure.MeasuredGHSpace.{0},
+    Tendsto (fun n : ℕ => quadrangulationSpaceLaw (n + 1)) atTop (𝓝 ν) ∧
+      Tendsto triangulationSpaceLaw atTop (𝓝 ν) := by
+  obtain ⟨L, hL, h⟩ := uniformQuadrangulation_tendsto_ghp
+  obtain ⟨L', hL', h'⟩ := uniformTriangulation_tendsto_ghp
+  rw [existsUnique_isLabelledExcursionLaw.unique hL' hL] at h'
+  exact ⟨sphereLaw L, h, h'⟩
 
 /-- For fixed times `s` and `t`, the rescaled corner distances of a uniform labelled tree,
 interpolated at `(s, t)`, converge in law to `D*(s, t)`. -/

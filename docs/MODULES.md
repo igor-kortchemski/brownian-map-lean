@@ -19,6 +19,7 @@ Main statements; the limit distance is the chain distance.
 | [`Identification.MaximalDistance`](../BrownianMap/Identification/MaximalDistance.lean) | Comparison with a larger pseudodistance |
 | [`Identification.QuadrangulationLimit`](../BrownianMap/Identification/QuadrangulationLimit.lean) | Convergence of uniform quadrangulations to the Brownian sphere |
 | [`Identification.SphereLimit`](../BrownianMap/Identification/SphereLimit.lean) | Laws of the limits of uniform trees under the chain pseudometric |
+| [`Identification.TriangulationLimit`](../BrownianMap/Identification/TriangulationLimit.lean) | Convergence of uniform triangulations to the Brownian sphere |
 | [`Identification.TwoMetrics`](../BrownianMap/Identification/TwoMetrics.lean) | Comparison of distances along geodesics |
 | [`Identification.TwoPointLaw`](../BrownianMap/Identification/TwoPointLaw.lean) | The chain pseudometric of the labelled Brownian excursion |
 | [`Identification.UniformLimit`](../BrownianMap/Identification/UniformLimit.lean) | The limits of uniform labelled trees, proofs |
@@ -230,6 +231,95 @@ Finite trees, maps and graphs: codings, laws, grafting, slices, barriers.
 | [`Quadrangulations.Winding.FaceSum`](../BrownianMap/Quadrangulations/Winding/FaceSum.lean) | Winding weights on the darts of a planar rotation system |
 | [`Quadrangulations.WitnessCount`](../BrownianMap/Quadrangulations/WitnessCount.lean) | Vertices with a safe segment or a large oscillation |
 | [`Quadrangulations.WitnessMean`](../BrownianMap/Quadrangulations/WitnessMean.lean) | The expected number of witnesses of a common increase time |
+
+## Triangulations
+
+Uniform triangulations: maps, decorated trees, coding, limits.
+
+| Module | Content |
+| --- | --- |
+| [`Triangulations.Basic`](../BrownianMap/Triangulations/Basic.lean) | Rooted triangulations of the sphere |
+| [`Triangulations.CodeCharFun`](../BrownianMap/Triangulations/CodeCharFun.lean) | Characteristic functions of the rescaled labels |
+| [`Triangulations.CodeContour`](../BrownianMap/Triangulations/CodeContour.lean) | Convergence of the rescaled contour |
+| [`Triangulations.CodeDefs`](../BrownianMap/Triangulations/CodeDefs.lean) | The rescaled contour and labels: definitions |
+| [`Triangulations.CodeLimit`](../BrownianMap/Triangulations/CodeLimit.lean) | Convergence of the rescaled contour and labels |
+| [`Triangulations.CodeTight`](../BrownianMap/Triangulations/CodeTight.lean) | Tightness of the rescaled contour and labels |
+| [`Triangulations.CodedTable`](../BrownianMap/Triangulations/CodedTable.lean) | The distances of a coded triangulation form a table |
+| [`Triangulations.Coding`](../BrownianMap/Triangulations/Coding.lean) | The coding of pointed triangulations by decorated trees |
+| [`Triangulations.CodingDefs`](../BrownianMap/Triangulations/CodingDefs.lean) | Definitions for the coding of pointed triangulations |
+| [`Triangulations.CodingFrame`](../BrownianMap/Triangulations/CodingFrame.lean) | The correspondence between a mobile and its bipartite map |
+| [`Triangulations.CodingIndex`](../BrownianMap/Triangulations/CodingIndex.lean) | The signed bijection between mobiles and pointed bipartite maps, for all sizes |
+| [`Triangulations.CodingProof`](../BrownianMap/Triangulations/CodingProof.lean) | Proof of the coding of pointed triangulations |
+| [`Triangulations.CompileMobile`](../BrownianMap/Triangulations/CompileMobile.lean) | The mobile of a syntax tree |
+| [`Triangulations.ContourBound`](../BrownianMap/Triangulations/ContourBound.lean) | The distance bound along the contour of the decorated tree |
+| [`Triangulations.ContourDefs`](../BrownianMap/Triangulations/ContourDefs.lean) | Walks, records and contours of trees |
+| [`Triangulations.ContourDistance`](../BrownianMap/Triangulations/ContourDistance.lean) | Distances in a plane tree read on its contour |
+| [`Triangulations.ContourHolder`](../BrownianMap/Triangulations/ContourHolder.lean) | Hölder bound for the contour of a conditioned tree |
+| [`Triangulations.ContourRecords`](../BrownianMap/Triangulations/ContourRecords.lean) | Increments of the contour and records |
+| [`Triangulations.CutPerms`](../BrownianMap/Triangulations/CutPerms.lean) | Cutting the flat edges |
+| [`Triangulations.CycleLemma`](../BrownianMap/Triangulations/CycleLemma.lean) | The cycle lemma for functions invariant under rotation |
+| [`Triangulations.DartNumbering`](../BrownianMap/Triangulations/DartNumbering.lean) | Numbering the darts of a planar system |
+| [`Triangulations.DecoratedLaw`](../BrownianMap/Triangulations/DecoratedLaw.lean) | The plane tree and the decorations of a uniform decorated tree |
+| [`Triangulations.DecoratedTree`](../BrownianMap/Triangulations/DecoratedTree.lean) | Decorated trees |
+| [`Triangulations.DecorationCount`](../BrownianMap/Triangulations/DecorationCount.lean) | The number of decorations of a vertex |
+| [`Triangulations.DecorationCountProof`](../BrownianMap/Triangulations/DecorationCountProof.lean) | Counting the decorations of a vertex |
+| [`Triangulations.DecorationLaw`](../BrownianMap/Triangulations/DecorationLaw.lean) | The law of a uniform decorated tree: definitions |
+| [`Triangulations.Erase`](../BrownianMap/Triangulations/Erase.lean) | Erasing the midpoints |
+| [`Triangulations.ErasePerms`](../BrownianMap/Triangulations/ErasePerms.lean) | Erasing marked vertices |
+| [`Triangulations.FirstVisit`](../BrownianMap/Triangulations/FirstVisit.lean) | First visits of the vertices in the contour |
+| [`Triangulations.GroupCount`](../BrownianMap/Triangulations/GroupCount.lean) | The number of groups of a uniform decorated tree |
+| [`Triangulations.GroupLaw`](../BrownianMap/Triangulations/GroupLaw.lean) | The number of groups of a vertex and of a tree |
+| [`Triangulations.Increments`](../BrownianMap/Triangulations/Increments.lean) | Increments of the labels in one family |
+| [`Triangulations.LabelCharFun`](../BrownianMap/Triangulations/LabelCharFun.lean) | The characteristic function of the labels, given the tree |
+| [`Triangulations.LabelMoments`](../BrownianMap/Triangulations/LabelMoments.lean) | Moments of the label differences, given the tree |
+| [`Triangulations.LabelledLaw`](../BrownianMap/Triangulations/LabelledLaw.lean) | Characteristic functions determine the law of the labelled excursion |
+| [`Triangulations.Law`](../BrownianMap/Triangulations/Law.lean) | The law of the space of a uniform triangulation |
+| [`Triangulations.MapIsometry`](../BrownianMap/Triangulations/MapIsometry.lean) | Isomorphisms of pointed maps are isometries |
+| [`Triangulations.Marking`](../BrownianMap/Triangulations/Marking.lean) | Marks on a mobile and on its map |
+| [`Triangulations.MaxOutdegree`](../BrownianMap/Triangulations/MaxOutdegree.lean) | The largest number of children |
+| [`Triangulations.OffspringLaw`](../BrownianMap/Triangulations/OffspringLaw.lean) | The offspring law of the tree that codes a triangulation |
+| [`Triangulations.OrbitTransport`](../BrownianMap/Triangulations/OrbitTransport.lean) | Transport of orbits and graph distances |
+| [`Triangulations.ParseMobile`](../BrownianMap/Triangulations/ParseMobile.lean) | The syntax tree of a mobile |
+| [`Triangulations.RawCount`](../BrownianMap/Triangulations/RawCount.lean) | Counting rooted pointed maps with labelled darts |
+| [`Triangulations.Readout`](../BrownianMap/Triangulations/Readout.lean) | The properties of the coded triangulation |
+| [`Triangulations.RecordCount`](../BrownianMap/Triangulations/RecordCount.lean) | Records on dyadic intervals |
+| [`Triangulations.RecordFacts`](../BrownianMap/Triangulations/RecordFacts.lean) | Preorder records |
+| [`Triangulations.RecordTail`](../BrownianMap/Triangulations/RecordTail.lean) | The number of records of a random walk |
+| [`Triangulations.SmallBallDefs`](../BrownianMap/Triangulations/SmallBallDefs.lean) | Spaces with a small ball |
+| [`Triangulations.SmallBallNodes`](../BrownianMap/Triangulations/SmallBallNodes.lean) | Balls of small mass: closedness, coded spaces and triangulations |
+| [`Triangulations.SmallBalls`](../BrownianMap/Triangulations/SmallBalls.lean) | Small balls of uniform triangulations |
+| [`Triangulations.SpaceConvergence`](../BrownianMap/Triangulations/SpaceConvergence.lean) | Convergence of the spaces along codes |
+| [`Triangulations.SpaceLimit`](../BrownianMap/Triangulations/SpaceLimit.lean) | The space of a uniform triangulation converges to the Brownian sphere |
+| [`Triangulations.SplitIso`](../BrownianMap/Triangulations/SplitIso.lean) | Isomorphisms after adding midpoints |
+| [`Triangulations.SplitMetric`](../BrownianMap/Triangulations/SplitMetric.lean) | Distances after adding midpoints |
+| [`Triangulations.SplitPermDefs`](../BrownianMap/Triangulations/SplitPermDefs.lean) | Skipping darts in a rotation system |
+| [`Triangulations.SplitPermFaces`](../BrownianMap/Triangulations/SplitPermFaces.lean) | Orbits after skipping darts |
+| [`Triangulations.Subdivide`](../BrownianMap/Triangulations/Subdivide.lean) | Adding a midpoint to each flat edge |
+| [`Triangulations.SyntaxEquiv`](../BrownianMap/Triangulations/SyntaxEquiv.lean) | Decorated trees and syntax trees |
+| [`Triangulations.TableCompact`](../BrownianMap/Triangulations/TableCompact.lean) | Compactness of the rescaled distances |
+| [`Triangulations.TableDefs`](../BrownianMap/Triangulations/TableDefs.lean) | Tables of heights, labels and distances |
+| [`Triangulations.TableFibres`](../BrownianMap/Triangulations/TableFibres.lean) | Limits of tables vanish on the fibres of the tree |
+| [`Triangulations.TableLimit`](../BrownianMap/Triangulations/TableLimit.lean) | Limits of tables are pseudometrics below the cyclic cost |
+| [`Triangulations.TraceOfStem`](../BrownianMap/Triangulations/TraceOfStem.lean) | The comparison of the two contours |
+| [`Triangulations.Transfer`](../BrownianMap/Triangulations/Transfer.lean) | Transfer from codes to uniform triangulations |
+| [`Triangulations.TransferDefs`](../BrownianMap/Triangulations/TransferDefs.lean) | From codes to uniform triangulations: definitions |
+| [`Triangulations.TransferError`](../BrownianMap/Triangulations/TransferError.lean) | The error of the transfer tends to zero |
+| [`Triangulations.TransferMean`](../BrownianMap/Triangulations/TransferMean.lean) | Means over uniform triangulations as weighted means over codes |
+| [`Triangulations.TripleDefs`](../BrownianMap/Triangulations/TripleDefs.lean) | The rescaled contour, labels and distances: definitions |
+| [`Triangulations.TripleLimit`](../BrownianMap/Triangulations/TripleLimit.lean) | The limit of the rescaled distances |
+| [`Triangulations.TripleTight`](../BrownianMap/Triangulations/TripleTight.lean) | Tightness of the rescaled distances, and their limits |
+| [`Triangulations.TwoPoint`](../BrownianMap/Triangulations/TwoPoint.lean) | Convergence of the distances between uniform vertices along codes |
+| [`Triangulations.TwoPointDefs`](../BrownianMap/Triangulations/TwoPointDefs.lean) | Distances between uniform vertices: definitions |
+| [`Triangulations.TwoPointTransfer`](../BrownianMap/Triangulations/TwoPointTransfer.lean) | Distances between uniform vertices of uniform triangulations |
+| [`Triangulations.UniformFacts`](../BrownianMap/Triangulations/UniformFacts.lean) | Atoms, sets and integrals of the uniform law |
+| [`Triangulations.UniformSampler`](../BrownianMap/Triangulations/UniformSampler.lean) | Sampling a uniform vertex with a uniform time |
+| [`Triangulations.WalkMaximum`](../BrownianMap/Triangulations/WalkMaximum.lean) | The maximum of a centred random walk |
+| [`Triangulations.WhiteBounds`](../BrownianMap/Triangulations/WhiteBounds.lean) | Distances in the bipartite map along the mobile |
+| [`Triangulations.WindowBound`](../BrownianMap/Triangulations/WindowBound.lean) | Windows of a bridge have a bounded density |
+| [`Triangulations.WordContour`](../BrownianMap/Triangulations/WordContour.lean) | The contour of the decorated tree read on the word |
+| [`Triangulations.WordDefs`](../BrownianMap/Triangulations/WordDefs.lean) | The common word of a mobile and of a decorated tree |
+| [`Triangulations.WordFacts`](../BrownianMap/Triangulations/WordFacts.lean) | Properties of the common word |
+| [`Triangulations.WordMobile`](../BrownianMap/Triangulations/WordMobile.lean) | The mobile read on the word |
 
 ## Geometry
 

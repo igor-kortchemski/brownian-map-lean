@@ -13,12 +13,14 @@ unless a longer name is given.
 | LG10 | J.-F. Le Gall, *Geodesics in large planar maps and in the Brownian map*, Acta Math. 205 (2010), 287–360, [arXiv:0804.3012](https://arxiv.org/abs/0804.3012) |
 | LG07 | J.-F. Le Gall, *The topological structure of scaling limits of large planar maps*, Invent. Math. 169 (2007), 621–670, [arXiv:math/0607567](https://arxiv.org/abs/math/0607567) |
 | LGM | J.-F. Le Gall and G. Miermont, *Scaling limits of random trees and planar maps*, Clay Math. Proc. 15 (2012), 155–211, [arXiv:1101.4856](https://arxiv.org/abs/1101.4856) |
+| BCK | J. Bertoin, N. Curien and I. Kortchemski, *Random planar maps and growth-fragmentations*, Ann. Probab. 46 (2018), 207–260, [arXiv:1507.02265](https://arxiv.org/abs/1507.02265) (numbering used here) |
 | Mou25 | M. Mourichoux, *Local scaling limits of quadrangulations rooted on geodesics*, [arXiv:2511.16538](https://arxiv.org/abs/2511.16538) |
 
 The library formalizes the quadrangulation case ($q=4$) of LG13, Theorem 1.1, in a form that also
 keeps the uniform measure on the vertices, and the results of LG13 on the limit distance that lead
-to it. It does not treat triangulations, $q$-angulations with $q\ge 6$, or Boltzmann maps:
-universality, that is, convergence of other models of maps to the same limit, is not formalized.
+to it. It also formalizes the triangulation case ($q=3$) of the same theorem, again with the uniform
+measures, and a bound of BCK on the small balls of uniform triangulations. It does not treat
+$q$-angulations with $q\ge 6$, simple triangulations, maps with a boundary, or Boltzmann maps.
 
 The library also proves results on the Brownian map itself: its Hausdorff dimension, the volume of its
 balls, and its geodesics. Not formalized: that the Brownian map is homeomorphic to the sphere, the
@@ -41,6 +43,18 @@ number of geodesics between exceptional points. No lower bound on the volume of 
 | LGM, Theorem 5.5 | `exists_codingEquiv` | `Quadrangulations.Correspondence` | Cori–Vauquelin–Schaeffer correspondence, with the edges, their cyclic order and the distances |
 | LGM, proof of Corollary 5.6 | `card_vertex_and_injective_pointing` | same | $n+2$ vertices; different pointings give different pointed maps |
 | LGM, Propositions 5.8 and 5.9 | `LabelledTree.dist_none`, `LabelledTree.dist_corner_le`, `LabelledTree.le_dist_corner` | same | radial formula, upper bound, cactus bound |
+
+### Uniform triangulations
+
+Let $T_n$ be uniform among the rooted planar maps with $n$ vertices whose faces all have degree $3$, loops
+and multiple edges being allowed. For $n\ge3$ it has $3(n-2)$ edges and $2(n-2)$ faces.
+
+| Source | Declaration | Module | Notes |
+| --- | --- | --- | --- |
+| LG13, Theorem 1.1, $q=3$; BCK, (39) | `uniformTriangulation_tendsto_ghp` | `Identification.TriangulationLimit` | Gromov–Hausdorff–Prokhorov topology, as in BCK; LG13 states the Gromov–Hausdorff convergence and counts the $f=2(n-2)$ faces, and its scale $(6/f)^{1/4}$ is equivalent to $(3/n)^{1/4}$ |
+| BCK, Proposition 23 | `uniformTriangulation_exists_forall_ball_card_ge` | same | for every $n\ge3$, with closed balls; the event is that some ball has fewer than $\delta n$ vertices, where the source prints "at most"; halving $\delta$ passes from one form to the other |
+| In place of LG13, Section 8.1 | `exists_triangulation_coding` | `Triangulations.Coding` | bijection between decorated plane trees with $n-1$ vertices, together with a sign, and rooted pointed triangulations whose root edge has ends at different distances from the distinguished vertex; distances to this vertex, and an upper bound on the distance between two corners, with an error at most $2K+10$ if every vertex has at most $K$ children |
+| Number of decorations | `card_decoration` | `Triangulations.DecorationCount` | a vertex with $k$ children has $2^k\binom{2k}{k}$ decorations |
 
 ### Geometry of the Brownian map
 
@@ -96,12 +110,14 @@ The library also proves, for the subsequential limits $(\mathbf e,Z,D)$:
 | Law of the Brownian map | `sphereLaw L` | the space $[0,1]/\lbrace D^\ast=0\rbrace$ with the image of Lebesgue measure |
 | Quadrangulations | `RootedQuadrangulation n` | isomorphism classes of rooted planar maps with $2n$ edges whose faces all have degree $4$, encoded by rotation systems |
 | Law of the rescaled map | `quadrangulationSpaceLaw n` | uniform rooted quadrangulation, as its vertex set with the graph distance times $(9/(8n))^{1/4}$ and the uniform probability measure; $n\ge1$ |
+| Triangulations | `RootedTriangulation n` | isomorphism classes of rooted planar maps with $3(n-2)$ edges whose faces all have degree $3$; $n$ is the number of vertices |
+| Law of the rescaled triangulation | `triangulationSpaceLaw n` | uniform rooted triangulation with $n+3$ vertices, as its vertex set with the graph distance times $(3/(n+3))^{1/4}$ and the uniform probability measure |
 | Labelled trees | `LabelledTree n` | plane trees with $n$ edges and integer labels, $0$ at the root, varying by at most $1$ along each edge |
 | Rescaled triple | `codingTripleLaw n` | contour, labels and corner distances of a uniform labelled tree, interpolated linearly at the times $k/2n$ |
 
 Points to keep in mind:
 
-- The convergence theorem says "there is a law $L$ of the labelled excursion such that …".
+- Each convergence theorem says "there is a law $L$ of the labelled excursion such that …".
   `existsUnique_isLabelledExcursionLaw` says that $L$ is unique.
 - `quadrangulation_limit_eq_dStar` is stated for the distances in the graph drawn from the corners
   of a labelled tree. `exists_codingEquiv` identifies them with the distances of the pointed
@@ -130,6 +146,30 @@ differences are the following.
 | LG10, Corollary 6.2: volume of balls | moment bounds on finite trees | `Quadrangulations.FreeTreeEstimates`, `Limits.VolumeBall` |
 | LGM, Theorem 4.3 and Section 4.2: tightness, existence of the labelled excursion | moment bounds by counting paths; the excursion is obtained as a limit of uniform trees | `Snake.LabelConvergence`, `Snake.LabelledExcursion` |
 
+### Triangulations
+
+LG13, Section 8, codes a pointed triangulation by a labelled tree with four types of vertices and uses an
+invariance principle for multitype trees. Here:
+
+- **Coding.** A midpoint is added to each edge whose ends are at the same distance from the distinguished
+  vertex. The map becomes bipartite and is coded by a mobile, with the bijection of random-trees-lean. Only the
+  original vertices other than the distinguished one are kept: they form a plane tree whose vertices carry decorations, and the underlying
+  tree of a uniform decorated tree is a conditioned critical Bienaymé–Galton–Watson tree
+  (`Triangulations.CodingProof`, `Triangulations.DecoratedLaw`).
+- **Root.** The coding needs a root edge whose ends are at different distances from the distinguished vertex.
+  For functions of the map that do not depend on the root, the uniform law is recovered by a change of
+  measure whose density tends to $1$ in mean (`Triangulations.Transfer`).
+- **Tightness.** A bound on the Hölder constants of the contour, from the records of the coding walk, and moment
+  bounds on the labels given the tree (`Triangulations.ContourHolder`, `Triangulations.CodeTight`).
+- **Limit.** As in LG13, Section 8.3, a limit $D$ of the distances is identified by the law of
+  $D(U,V)$: it is that of $Z_U-\min Z$, because the distinguished vertex is uniform. The criterion
+  `ae_forall_eq_dStar_of_map_eq` then gives $D=D^\ast$; its proof uses the same identity for
+  quadrangulations (`Triangulations.TripleLimit`).
+- **Small balls.** The bound follows from the convergence, since the Brownian map is compact and its mass charges
+  every ball (`Triangulations.SmallBalls`).
+
+### Dependencies and unused modules
+
 The convergence of the rescaled contour of uniform plane trees to the Brownian excursion, the
 Bouttier–Di Francesco–Guitter coding of maps by mobiles, and the Gromov–Hausdorff–Prokhorov space
 come from [random-trees-lean](https://github.com/igor-kortchemski/random-trees-lean), pinned at
@@ -155,8 +195,11 @@ kept for reuse. The [module map](docs/MODULES.md) lists every module.
   `leanchecker` and NanoDa.
 - The same script, with `--config comparator-geometry.json`: `BrownianMapGeometryChallenge.lean`
   restates in the same way the five theorems on the geometry and `ae_forall_eq_dStar_of_map_eq`.
-- The other results, `exists_codingEquiv` among them, are checked by the build and the axiom audit,
-  not by these comparisons.
+- The same script, with `--config comparator-triangulations.json`: `BrownianMapChallenge/Triangulations.lean`
+  restates in the same way `uniformTriangulation_tendsto_ghp` and
+  `uniformTriangulation_exists_forall_ball_card_ge`.
+- The other results, `exists_codingEquiv` and `exists_triangulation_coding` among them, are checked by
+  the build and the axiom audit, not by these comparisons.
 
 The release notes state which checks were completed on each released commit.
 
@@ -164,7 +207,8 @@ The release notes state which checks were completed on each released commit.
 
 The code and documentation were produced in December 2026 with AI assistance, under the direction of
 Igor Kortchemski. Claude Code (Claude models) coordinated the work, wrote the plan, the statements
-and some proofs. Most proofs were written by DeepSeek models, others by Kimi models.
+and some proofs. Most proofs were written by DeepSeek models, others by Kimi and
+GPT models.
 
 - **Statements.** The 17 main statements of version 0.1.0 were audited against the sources by agents that had not
   written them, and restated in words by agents that saw only the Lean text (the convergence theorem
@@ -173,7 +217,10 @@ and some proofs. Most proofs were written by DeepSeek models, others by Kimi mod
   convergence theorem was fixed on the approval of two independent agent reviewers, from two model
   families; the maintainer approved it after its proof. The six statements added in version 0.2.0 went
   through the same steps, audited by agents of two model families and approved by the maintainer before
-  their proofs, which Claude models wrote.
+  their proofs, which Claude models wrote. The two theorems on triangulations of version 0.3.0 went
+  through the same steps; most of their proofs were written by DeepSeek models, others by Claude
+  and GPT models. Separate agents, Claude and GPT, then read the statements and, sharing the modules
+  between them, the proofs on triangulations. Duplicated lemmas were merged after this reading.
 - **Arguments.** The arguments that replace steps of the sources were first written on paper with
   Claude, GPT and Gemini models, read by a model other than the author's, and corrected where
   a reader found an error. The formal proof does not rest on these texts.

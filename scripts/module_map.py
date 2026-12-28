@@ -17,6 +17,7 @@ FOLDERS = {
     "Limits": "Limits of the distances of uniform trees, and of the spaces.",
     "Geodesics": "Geodesics in the limits, slices, and the count of slow points.",
     "Quadrangulations": "Finite trees, maps and graphs: codings, laws, grafting, slices, barriers.",
+    "Triangulations": "Uniform triangulations: maps, decorated trees, coding, limits.",
     "Geometry": "Coded trees, the chain distance, geodesics, coded measured spaces.",
     "Probability": "Tools from probability: tightness, Gaussian laws, supports, random walks.",
 }
